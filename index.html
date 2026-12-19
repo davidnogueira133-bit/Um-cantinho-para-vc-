@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b2e43">
+<title>Um livro só seu ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5b2e43;--wine2:#793d59;--rose:#c98291;--paper:#fff9f0;--ink:#49333a;--muted:#92777c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 15%,#f6dce0 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#e9c7c8 0,transparent 36%),linear-gradient(135deg,#3a2433,#674054 55%,#3c293b);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;opacity:.18;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.petal{position:absolute;top:-30px;color:#ffe9e9;opacity:.72;animation:drift linear forwards;text-shadow:0 0 10px #fff8}
+@keyframes drift{to{transform:translate(var(--x),110vh) rotate(440deg);opacity:0}}
+.topline{position:fixed;top:18px;left:0;right:0;text-align:center;color:#fff1e9;font:500 11px 'DM Sans';letter-spacing:3px;text-transform:uppercase;z-index:9}
+.stage{min-height:100vh;display:grid;place-items:center;padding:66px 16px 38px}
+.book{width:min(900px,100%);min-height:610px;position:relative;perspective:1800px;filter:drop-shadow(0 28px 35px #180e1c88)}
+.book:before{content:"";position:absolute;left:50%;top:15px;bottom:15px;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,#d8c1aa,#fff4e1 40%,#b99b87);z-index:3;opacity:.75}
+.book-inner{display:grid;grid-template-columns:1fr 1fr;min-height:610px;border-radius:12px 18px 18px 12px;overflow:hidden;background:var(--paper);box-shadow:inset 10px 0 18px #4b2b3918}
+.page{position:relative;padding:clamp(28px,5vw,58px);min-width:0;background:linear-gradient(90deg,#f4e9dc,#fffaf2 5%,#fffaf2 92%,#e9d9c9);overflow:hidden}
+.page.left{border-radius:12px 0 0 12px;box-shadow:inset -12px 0 18px -18px #56384b}
+.page.right{border-radius:0 18px 18px 0;box-shadow:inset 12px 0 18px -18px #56384b}
+.page:after{content:"";position:absolute;inset:16px;border:1px solid #b98b8a33;pointer-events:none}
+.cover{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff5e9;padding:40px;background:linear-gradient(135deg,#42263a99,#6b3a5590),url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1800&q=90') center/cover;position:relative;isolation:isolate;border:9px solid #d7bca5;outline:1px solid #f6e8d5;outline-offset:-17px;border-radius:12px}
+.cover:before{content:"";position:absolute;inset:18px;border:1px solid #f5dfc4aa;pointer-events:none}
+.cover-content{max-width:600px;position:relative;z-index:1}
+.cover-kicker{letter-spacing:4px;text-transform:uppercase;font-size:10px;color:#f6d9d7;margin-bottom:22px}
+.cover h1{font:600 clamp(46px,8vw,78px)/.95 'Cormorant Garamond',serif;margin:0 0 18px;text-shadow:0 4px 25px #21121d88}
+.cover p{font:400 18px/1.7 'Cormorant Garamond',serif;color:#fff2e8;margin:0 auto 26px}
+.ornament{font-size:24px;color:#f0c9c9;letter-spacing:9px;margin:12px 0 20px}
+.listen{display:inline-flex;align-items:center;gap:13px;padding:15px 24px;border-radius:50px;border:1px solid #f8dfd0;background:linear-gradient(135deg,#f8e6d5,#e8bfc3);color:#542c42;box-shadow:0 8px 24px #160c1d66,inset 0 1px #fff;cursor:pointer;font:700 13px 'DM Sans';letter-spacing:.3px;transition:.25s}
+.listen:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 13px 28px #160c1d88}
+.disc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#66364e;color:#fff;font-size:15px;box-shadow:inset 0 0 0 4px #ffffff22}
+.open-book{display:block;margin:15px auto 0;background:transparent;border:0;color:#fff0e6;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:500 12px 'DM Sans';padding:8px 12px}
+.open-book:disabled{opacity:.35;cursor:not-allowed}
+.chapter{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#a66c7b;margin:0 0 15px}
+h2{font:600 clamp(30px,4.3vw,43px)/1.03 'Cormorant Garamond',serif;color:var(--wine);margin:0 0 18px}
+.copy{font:400 19px/1.65 'Cormorant Garamond',serif;color:#59444a;white-space:pre-line}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:5px;margin:8px 0 18px;box-shadow:0 7px 17px #5a354022;border:5px solid #fff}
+.page-number{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#b49a8d;font:italic 13px 'Cormorant Garamond',serif}
+.book-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#f2e6d9;border-top:1px solid #d8c4b2}
+.control{border:0;background:var(--wine);color:#fff7ed;border-radius:30px;padding:11px 18px;font:600 12px 'DM Sans';cursor:pointer;transition:.2s}
+.control:disabled{opacity:.3;cursor:not-allowed}
+.control:hover:not(:disabled){background:var(--wine2);transform:translateY(-1px)}
+.counter{font:italic 16px 'Cormorant Garamond',serif;color:#92777c}
+.hidden{display:none!important}
+.turn{animation:turn .55s ease both}
+@keyframes turn{from{opacity:.25;transform:rotateY(-7deg) translateX(12px)}to{opacity:1;transform:none}}
+.music-status{font-size:11px;color:#f7e0df;margin-top:15px;min-height:16px}
+@media(max-width:700px){
+ .stage{padding:58px 12px 25px}
+ .book{min-height:0}
+ .book:before{display:none}
+ .book-inner{display:block;min-height:0;border-radius:12px}
+ .page{min-height:540px;padding:34px 28px 58px}
+ .page.left{display:none}
+ .page.right{border-radius:12px}
+ .cover{min-height:590px;padding:35px 22px}
+ .photo{height:170px}
+ .book-controls{padding:13px 14px}
+ .control{padding:10px 13px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="topline">uma pequena pausa para o coração ♡</div>
+<div id="petals"></div>
+<audio id="music" src="musica.mp3" preload="auto" loop></audio>
+<main class="stage">
+<div class="book">
+ <div class="book-inner" id="bookInner">
+  <section class="cover" id="cover">
+   <div class="cover-content">
+    <div class="cover-kicker">uma história feita com carinho</div>
+    <div class="ornament">✧ ❀ ✧</div>
+    <h1>Um cantinho<br>para você</h1>
+    <p>Porque até quem cuida de tudo e de todos merece encontrar um lugar para descansar.</p>
+    <button class="listen" id="listenBtn"><span class="disc" id="discIcon">♫</span><span id="listenText">Ouvir nossa música</span></button>
+    <div class="music-status" id="musicStatus">aperte aqui e deixe a música te acompanhar</div>
+    <button class="open-book" id="openBtn" disabled>Abrir meu livro →</button>
+   </div>
+  </section>
+  <section class="page left hidden" id="leftPage"></section>
+  <section class="page right hidden" id="rightPage"></section>
+  <div class="book-controls hidden" id="controls">
+   <button class="control" id="prevBtn" disabled>← Voltar</button>
+   <span class="counter" id="counter">Página 1 de 5</span>
+   <button class="control" id="nextBtn">Próxima →</button>
+  </div>
+ </div>
+</div>
+</main>
+<script>
+const chapters=[
+ {k:"capítulo I · respire",t:"Por agora, pode parar.",p:"Minha princesa, deixa o mundo esperar um pouquinho. Você não precisa resolver tudo hoje, nem carregar tudo nos braços o tempo inteiro. Respira devagar. Solta os ombros. Esse momento é seu.",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=90",alt:"Flores delicadas"},
+ {k:"capítulo II · um lembrete",t:"Você é mais do que tudo que faz.",p:"Você não é uma lista de tarefas, nem o tanto de coisas que conseguiu concluir. Seu valor não diminui nos dias cansativos. Você continua sendo essa pessoa especial, mesmo quando só consegue descansar e tentar de novo amanhã.",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90",alt:"Luz dourada no horizonte"},
+ {k:"capítulo III · nosso refúgio",t:"Imagine um lugar bem tranquilo…",p:"Uma paisagem bonita, uma brisa leve, flores pelo caminho e nenhuma cobrança. Nesse lugar, você pode rir, ficar quietinha, fechar os olhos ou simplesmente existir. Não existe pressa. Não existe obrigação. Só paz.",img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=90",alt:"Lago cercado por montanhas"},
+ {k:"capítulo IV · de coração",t:"Você não precisa fingir comigo.",p:"Eu sei que nem sempre consigo tirar o peso dos seus ombros, mas quero ser alguém com quem você possa ser sincera. Se estiver difícil, pode falar. Se não quiser falar, tudo bem também. Quero respeitar seu tempo, te acolher e estar ao seu lado sem transformar seu cansaço em mais uma cobrança.",img:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=90",alt:"Mar tranquilo"},
+ {k:"última página · com amor",t:"E quando o dia pesar…",p:"Lembra que você merece carinho, descanso e dias leves. Eu continuo aqui, torcendo pelo seu sorriso e querendo construir muitos momentos bonitos ao seu lado. Não precisa ser forte o tempo todo, minha morena. Eu te amo. ❤️",img:"https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=90",alt:"Flores em tons rosados"}
+];
+let index=0,playing=false;
+const music=document.getElementById('music'),listenBtn=document.getElementById('listenBtn'),listenText=document.getElementById('listenText'),discIcon=document.getElementById('discIcon'),status=document.getElementById('musicStatus'),openBtn=document.getElementById('openBtn');
+function setMusicUI(){playing=!music.paused;listenText.textContent=playing?'Pausar nossa música':'Ouvir nossa música';discIcon.textContent=playing?'Ⅱ':'♫';status.textContent=playing?'tocando baixinho, só para acompanhar você ♡':'a música está pausada';openBtn.disabled=false}
+listenBtn.addEventListener('click',async()=>{if(music.paused){try{await music.play()}catch(e){status.textContent='Não foi possível iniciar. Toque novamente.';return}}else music.pause();setMusicUI()});
+music.addEventListener('play',setMusicUI);music.addEventListener('pause',setMusicUI);
+function render(){const l=document.getElementById('leftPage'),r=document.getElementById('rightPage'),c=chapters[index];const left=index===0?null:chapters[index-1];
+function markup(ch,n){return `<div class="chapter">${ch.k}</div><h2>${ch.t}</h2><img class="photo" src="${ch.img}" alt="${ch.alt}" loading="lazy"><div class="copy">${ch.p}</div><div class="page-number">♡ ${n} ♡</div>`}
+if(left){l.innerHTML=markup(left,index*2);l.classList.remove('hidden')}else{l.innerHTML='<div class="chapter">uma pausa</div><h2>Vire a página com calma.</h2><div class="copy">Não há pressa por aqui.<br><br>Leia no seu tempo. ♡</div><div class="page-number">♡ começo ♡</div>';l.classList.remove('hidden')}
+r.innerHTML=markup(c,index*2+1);r.classList.remove('hidden');l.classList.remove('turn');r.classList.remove('turn');void r.offsetWidth;r.classList.add('turn');
+document.getElementById('counter').textContent=`Capítulo ${index+1} de ${chapters.length}`;
+document.getElementById('prevBtn').disabled=index===0;document.getElementById('nextBtn').textContent=index===chapters.length-1?'Ler novamente ↻':'Próxima →';
+}
+function openBook(){document.getElementById('cover').classList.add('hidden');document.getElementById('leftPage').classList.remove('hidden');document.getElementById('rightPage').classList.remove('hidden');document.getElementById('controls').classList.remove('hidden');render()}
+openBtn.addEventListener('click',openBook);
+document.getElementById('nextBtn').addEventListener('click',()=>{index=index===chapters.length-1?0:index+1;render()});
+document.getElementById('prevBtn').addEventListener('click',()=>{if(index>0)index--;render()});
+function petal(){const el=document.createElement('span');el.className='petal';el.textContent=['✿','❀','♡','✧'][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*14)+'px';el.style.setProperty('--x',(Math.random()*150-75)+'px');el.style.animationDuration=(9+Math.random()*8)+'s';document.getElementById('petals').appendChild(el);setTimeout(()=>el.remove(),18000)}
+setInterval(petal,650);
+</script>
+</body></html>
